@@ -1,197 +1,203 @@
-﻿namespace Examen_Primer_Parcial_Software;
+﻿using System;
 
-
-class Program
+namespace ExamenOrdenamiento
 {
-    public class OrdenadorPorIndices
+    // ===================================
+    // PARTE 1: SOLUCIÓN REFACTORIZADA
+    // ===================================
+    public static class OrdenadorIndices
     {
-    //    // Genera un vector de índices ordenado (NO modifica ni copia el original)
-    //    // ascending = true  → orden ascendente
-    //    // ascending = false → orden descendente
-     public static int[] GenerarIndicesOrdenados(int[] vector, bool ascending)
-      {
+        // Genera índices ordenados usando Bubble Sort
+        public static int[] GenerarIndices(int[] vector, bool ascendente)
+        {
             int n = vector.Length;
+            int[] indices = InicializarIndices(n);
 
-            // Vector auxiliar de índices: empieza como [0, 1, 2, ..., n-1]
+            int i = 0;
+            do
+            {
+                int j = 0;
+                do
+                {
+                    bool intercambiar = ascendente
+                        ? vector[indices[j]] > vector[indices[j + 1]]
+                        : vector[indices[j]] < vector[indices[j + 1]];
+
+                    if (intercambiar)
+                        Intercambiar(indices, j, j + 1);
+
+                    j++;
+                } while (j < n - 1 - i);
+
+                i++;
+            } while (i < n - 1);
+
+            return indices;
+        }
+
+        private static int[] InicializarIndices(int n)
+        {
             int[] indices = new int[n];
             int i = 0;
+
             do
             {
                 indices[i] = i;
                 i++;
             } while (i < n);
-            
-            // Ordenar el vector de índices con Bubble Sort (do-while interior)
-            // Se comparan los VALORES del vector original usando los índices
-            int j;
-            i = 0;
+
+            return indices;
+        }
+
+        private static void Intercambiar(int[] vector, int a, int b)
+        {
+            int temp = vector[a];
+            vector[a] = vector[b];
+            vector[b] = temp;
+        }
+    }
+
+    // ========================================
+    // PARTE 2: NUEVA SOLUCIÓN (ALGORITMO)
+    // ========================================
+    public static class OrdenadorSeleccion
+    {
+        // ALGORITMO DIFERENTE: SELECTION SORT POR ÍNDICES
+        public static int[] GenerarIndicesSeleccion(int[] vector, bool ascendente)
+        {
+            int n = vector.Length;
+            int[] indices = InicializarIndices(n);
+
+            int i = 0;
             do
             {
-                j = 0;
+                int posicion = i;
+                int j = i + 1;
+
                 do
                 {
-                    bool debeIntercambiar = ascending
-                        ? vector[indices[j]] > vector[indices[j + 1]]
-                        : vector[indices[j]] < vector[indices[j + 1]];
-                    
-                     if (debeIntercambiar)
-                    {
-                        // Solo intercambiamos índices, NUNCA tocamos el vector original
-                        int temp = indices[j];
-                        indices[j] = indices[j + 1];
-                        indices[j + 1] = temp;
-                    }
+                    bool condicion = ascendente
+                        ? vector[indices[j]] < vector[indices[posicion]]
+                        : vector[indices[j]] > vector[indices[posicion]];
+
+                    if (condicion)
+                        posicion = j;
+
                     j++;
-                } while (j < n - 1 - i);
-                     i++;
+                } while (j < n);
+
+                if (posicion != i)
+                    Intercambiar(indices, i, posicion);
+
+                i++;
             } while (i < n - 1);
 
             return indices;
-       }
-
-    public static void ImprimirIndices(int[] indices)
-        {
-            int i = 0;
-            do
-            {
-                Console.Write(indices[i]);
-                if (i < indices.Length - 1) Console.Write("\t");
-                i++;
-            } while (i < indices.Length);
-            Console.WriteLine();
         }
-    }
 
-    // ──────────────────────────────────────────────────────────────
-    //  SOLUCIÓN ALTERNATIVA: Insertion Sort por índices
-    //  distinta al Bubble Sort usado arriba
-    // ──────────────────────────────────────────────────────────────
-    public class OrdenadorAlternativo
-    {
-        // Usa Insertion Sort para ordenar el vector de índices
-        public static int[] GenerarIndicesInsertionSort(int[] vector, bool ascending)
+        private static int[] InicializarIndices(int n)
         {
-            int n = vector.Length;
-
             int[] indices = new int[n];
-            int k = 0;
+            int i = 0;
+
             do
             {
-                indices[k] = k;
-                k++;
-            } while (k < n);
-
-            // Insertion Sort sobre el vector de índices
-            int i = 1;
-            do
-            {
-                int indiceActual = indices[i];
-                int valorActual = vector[indiceActual];
-                int j = i - 1;
-
-                bool condicion = ascending
-                    ? j >= 0 && vector[indices[j]] > valorActual
-                    : j >= 0 && vector[indices[j]] < valorActual;
-
-                do
-                {
-                    indices[j + 1] = indices[j];
-                    j--;
-
-                    condicion = ascending
-                        ? j >= 0 && vector[indices[j]] > valorActual
-                        : j >= 0 && vector[indices[j]] < valorActual;
-                } while (condicion);
-
-                indices[j + 1] = indiceActual;
+                indices[i] = i;
                 i++;
             } while (i < n);
 
             return indices;
         }
+
+        private static void Intercambiar(int[] vector, int a, int b)
+        {
+            int temp = vector[a];
+            vector[a] = vector[b];
+            vector[b] = temp;
+        }
     }
-    public static void ImprimirConIndices(int[] vectorOriginal, int[] indices)
+
+    // ===================================
+    // UTILIDADES (REUTILIZABLES)
+    // ===================================
+    public static class Impresor
     {
-        int i = 0;
-        do
+        public static void ImprimirVector(int[] vector)
         {
-            Console.Write(vectorOriginal[indices[i]]);
-            if (i < indices.Length - 1) Console.Write("\t");
-            i++;
-        } while (i < indices.Length);
-        Console.WriteLine();
-    }
-
-    static void Main(string[] args)
-        {
-
-            Console.Write("Ingrese la cantidad de elementos (n): ");
-            int n = int.Parse(Console.ReadLine());
-
-            int[] vectorOriginal = new int[n];
             int i = 0;
             do
             {
-                Console.Write($"  Elemento [{i}]: ");
-                vectorOriginal[i] = int.Parse(Console.ReadLine());
+                Console.Write(vector[i] + "\t");
+                i++;
+            } while (i < vector.Length);
+
+            Console.WriteLine();
+        }
+
+        public static void ImprimirConIndices(int[] vector, int[] indices)
+        {
+            int i = 0;
+            do
+            {
+                Console.Write(vector[indices[i]] + "\t");
+                i++;
+            } while (i < indices.Length);
+
+            Console.WriteLine();
+        }
+    }
+
+    // ===================================
+    // PROGRAMA PRINCIPAL (UI)
+    // ===================================
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("Ingrese la cantidad de elementos: ");
+            int n = int.Parse(Console.ReadLine());
+
+            int[] vector = new int[n];
+
+            int i = 0;
+            do
+            {
+                Console.Write($"Elemento [{i}]: ");
+                vector[i] = int.Parse(Console.ReadLine());
                 i++;
             } while (i < n);
 
-            Console.WriteLine();
+            Console.WriteLine("\nVector original:");
+            Impresor.ImprimirVector(vector);
 
-            Console.WriteLine("Vector original:");
-            Console.Write("  Índice : ");
-            i = 0;
-            do { Console.Write($"{i}\t"); i++; } while (i < n);
-            Console.WriteLine();
-            Console.Write("  Valor  : ");
-            i = 0;
-            do { Console.Write($"{vectorOriginal[i]}\t"); i++; } while (i < n);
-            Console.WriteLine("\n");
+            // --------- SOLUCIÓN 1 ----------
+            var asc = OrdenadorIndices.GenerarIndices(vector, true);
+            var desc = OrdenadorIndices.GenerarIndices(vector, false);
 
-            int[] indicesAsc = OrdenadorPorIndices.GenerarIndicesOrdenados(vectorOriginal, ascending: true);
-            int[] indicesDesc = OrdenadorPorIndices.GenerarIndicesOrdenados(vectorOriginal, ascending: false);
+            Console.WriteLine("\nBubble Sort (por índices):");
+            Console.Write("Ascendente: ");
+            Impresor.ImprimirConIndices(vector, asc);
 
-            Console.WriteLine("Vector de índices ordenados (Bubble Sort):");
-            Console.Write("  Ascendente  : ");
-            OrdenadorPorIndices.ImprimirIndices(indicesAsc);
-            Console.Write("  Descendente : ");
-            OrdenadorPorIndices.ImprimirIndices(indicesDesc);
-            Console.WriteLine();
+            Console.Write("Descendente: ");
+            Impresor.ImprimirConIndices(vector, desc);
 
-            Console.WriteLine("Impresión de valores usando el vector de índices:");
-            Console.Write("  Ascendente  : ");
-            OrdenadorPorIndices.ImprimirConIndices(vectorOriginal, indicesAsc);
-            Console.Write("  Descendente : ");
-            OrdenadorPorIndices.ImprimirConIndices(vectorOriginal, indicesDesc);
-            Console.WriteLine();
+            // --------- SOLUCIÓN 2 ----------
+            var ascSel = OrdenadorSeleccion.GenerarIndicesSeleccion(vector, true);
+            var descSel = OrdenadorSeleccion.GenerarIndicesSeleccion(vector, false);
 
-            Console.WriteLine("-------------------------------------------");
-            Console.WriteLine("SOLUCIÓN ALTERNATIVA (Insertion Sort):");
-            int[] indicesAscAlt = OrdenadorAlternativo.GenerarIndicesInsertionSort(vectorOriginal, ascending: true);
-            int[] indicesDescAlt = OrdenadorAlternativo.GenerarIndicesInsertionSort(vectorOriginal, ascending: false);
+            Console.WriteLine("\nSelection Sort (solución alternativa):");
+            Console.Write("Ascendente: ");
+            Impresor.ImprimirConIndices(vector, ascSel);
 
-            Console.Write("  Índices Asc  : ");
-            OrdenadorPorIndices.ImprimirIndices(indicesAscAlt);
-            Console.Write("  Índices Desc : ");
-            OrdenadorPorIndices.ImprimirIndices(indicesDescAlt);
-            Console.WriteLine();
+            Console.Write("Descendente: ");
+            Impresor.ImprimirConIndices(vector, descSel);
 
-            Console.Write("  Valores Asc  : ");
-            OrdenadorPorIndices.ImprimirConIndices(vectorOriginal, indicesAscAlt);
-            Console.Write("  Valores Desc : ");
-            OrdenadorPorIndices.ImprimirConIndices(vectorOriginal, indicesDescAlt);
-
-            Console.WriteLine("\n-------------------------------------------");
-            Console.WriteLine("Verificación: vector original intacto:");
-            Console.Write("  Valores : ");
-            i = 0;
-            do { Console.Write($"{vectorOriginal[i]}\t"); i++; } while (i < n);
-            Console.WriteLine("\n===========================================");
+            Console.WriteLine("\nVector original intacto:");
+            Impresor.ImprimirVector(vector);
 
             Console.ReadKey();
         }
-
-
-
     }
+
+        
+}

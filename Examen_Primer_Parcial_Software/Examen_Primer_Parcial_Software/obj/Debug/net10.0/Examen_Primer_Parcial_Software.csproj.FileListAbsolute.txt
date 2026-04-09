@@ -19,3 +19,10 @@ C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Prim
 C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\obj\Debug\net10.0\Examen_Primer_Parcial_Software.dll
 C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\obj\Debug\net10.0\refint\Examen_Primer_Parcial_Software.dll
 C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\obj\Debug\net10.0\Examen_Primer_Parcial_Software.pdb
+C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\bin\Debug\net10.0\Examen_Primer_Parcial_Software.exe
+C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\bin\Debug\net10.0\Examen_Primer_Parcial_Software.deps.json
+C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\bin\Debug\net10.0\Examen_Primer_Parcial_Software.runtimeconfig.json
+C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\bin\Debug\net10.0\Examen_Primer_Parcial_Software.dll
+C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\bin\Debug\net10.0\Examen_Primer_Parcial_Software.pdb
+C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\obj\Debug\net10.0\Examen_Primer_Parcial_Software.genruntimeconfig.cache
+C:\Users\denni\Music\QuisaguanoDennis\Examen_Primer_Parcial_Software\Examen_Primer_Parcial_Software\obj\Debug\net10.0\ref\Examen_Primer_Parcial_Software.dll
